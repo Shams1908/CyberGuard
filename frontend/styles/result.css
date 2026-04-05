@@ -1,0 +1,188 @@
+/* result.css */
+.result-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  z-index: 10;
+  position: relative;
+}
+
+.result-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(0, 255, 159, 0.1) inset;
+  animation: fadeUp 1s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-title {
+  color: var(--neon-green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 15px var(--neon-green);
+}
+
+.score-section, .rank-section {
+  margin-bottom: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.score-label, .rank-label {
+  font-size: 0.9rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.final-score {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.final-rank {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--neon-green);
+  margin-bottom: 0.5rem;
+}
+
+.feedback-msg {
+  font-size: 1rem;
+  color: #ccc;
+  font-style: italic;
+}
+
+.submit-section {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.neon-input {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--neon-green);
+  color: #fff;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  flex: 1;
+  box-shadow: 0 0 10px rgba(0, 255, 159, 0.2) inset;
+  transition: all 0.3s;
+}
+
+.neon-input:focus {
+  box-shadow: 0 0 15px rgba(0, 255, 159, 0.5) inset, 0 0 10px var(--neon-green);
+}
+
+.neon-input::placeholder {
+  color: #666;
+}
+
+.submit-btn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--neon-green);
+  border: 2px solid var(--neon-green);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: var(--neon-green);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 255, 159, 0.8);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--neon-green);
+  box-shadow: none;
+}
+
+.leaderboard-section {
+  margin-bottom: 2rem;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.leaderboard-title {
+  color: var(--neon-green);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(0, 255, 159, 0.3);
+  padding-bottom: 0.5rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.leaderboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 1rem;
+}
+
+.leaderboard-list li:last-child {
+  border-bottom: none;
+}
+
+.leaderboard-list li.top-3 {
+  color: var(--neon-green);
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(0, 255, 159, 0.3);
+}
+
+.leaderboard-list li .lb-name {
+  flex: 1;
+}
+
+.leaderboard-list li .lb-score {
+  font-weight: bold;
+}
+
+.play-again-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.2rem;
+}
