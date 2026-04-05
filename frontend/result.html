@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Security Alert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles">
+  <span style="left:10%; animation-duration:8s;"></span>
+  <span style="left:30%; animation-duration:12s;"></span>
+  <span style="left:50%; animation-duration:10s;"></span>
+  <span style="left:70%; animation-duration:14s;"></span>
+  <span style="left:90%; animation-duration:9s;"></span>
+</div>
+
+<div class="container">
+
+  <!-- ALERT -->
+  <div class="card" style="border:1px solid #ff3b3b;">
+    <h2 style="color:#ff3b3b;">⚠️ Phishing Attack Detected</h2>
+    <p class="subtext">You entered your credentials into a malicious page</p>
+  </div>
+
+  <br>
+
+  <!-- ANALYSIS -->
+  <div class="card">
+    <h2>Where you went wrong</h2>
+
+    <ul class="subtext" style="margin-top:10px;">
+      <li>❌ Suspicious login page</li>
+      <li>❌ No official domain verification</li>
+      <li>❌ Entered credentials without checking URL</li>
+    </ul>
+  </div>
+
+  <br>
+
+  <!-- SCORE IMPACT -->
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+
+    <div class="card">
+      <h3>Awareness Score</h3>
+      <h1 style="color:#00f5ff;">72 ↓</h1>
+    </div>
+
+    <div class="card">
+      <h3>Risk Level</h3>
+      <h1 style="color:#ff3b3b;">High</h1>
+    </div>
+
+    <div class="card">
+      <h3>Attack Type</h3>
+      <h1 style="color:#8b5cf6;">Phishing</h1>
+    </div>
+
+  </div>
+
+  <br>
+
+  <!-- ACTIONS -->
+  <div class="card center" style="gap:20px;">
+    <button class="btn btn-primary" onclick="window.location.href='login.html'">
+      Try Again
+    </button>
+
+    <button class="btn" onclick="window.location.href='test.html'">
+      Back to Dashboard
+    </button>
+  </div>
+
+</div>
+
+</body>
+</html>

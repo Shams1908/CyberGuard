@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CyberGuard Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+const text = "Real-time threat detection and user behavior analysis...";
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 30);
+  }
+}
+
+typeEffect();
+</script>
+
+
+<body>
+    
+<div class="particles">
+  <span style="left:10%; animation-duration:8s;"></span>
+  <span style="left:30%; animation-duration:12s;"></span>
+  <span style="left:50%; animation-duration:10s;"></span>
+  <span style="left:70%; animation-duration:14s;"></span>
+  <span style="left:90%; animation-duration:9s;"></span>
+</div>
+
+<div class="container">
+
+  <h1 class="title">CyberGuard Dashboard</h1>
+  <p class="subtext" id="typing"></p>
+
+  <br>
+
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+
+    <!-- SCORE CARD -->
+    <div class="card">
+      <h3>Awareness Score</h3>
+      <h1 style="color:#00ffd1;">82</h1>
+      <p class="subtext">Good awareness level</p>
+    </div>
+
+    <!-- RISK LEVEL -->
+    <div class="card">
+      <h3>Risk Level</h3>
+      <h1 style="color:#facc15;">Medium</h1>
+      <p class="subtext">Potential vulnerabilities</p>
+    </div>
+
+    <!-- ATTACKS -->
+    <div class="card">
+      <h3>Attacks Detected</h3>
+      <h1 style="color:#ff4d4f;">5</h1>
+      <p class="subtext">Recent simulations</p>
+    </div>
+
+  </div>
+
+  <br>
+
+  <!-- ACTION CARD -->
+  <div class="card">
+    <h2>Run Simulation</h2>
+    <p class="subtext">Test your cybersecurity awareness</p>
+
+    <br>
+
+    <button class="btn btn-primary" onclick="window.location.href='email.html'">
+  Phishing Attack
+</button>
+    <button class="btn btn-danger" onclick="window.location.href='bruteforce.html'">
+  Brute Force
+</button>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Brute Force Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles">
+  <span style="left:10%; animation-duration:8s;"></span>
+  <span style="left:30%; animation-duration:12s;"></span>
+  <span style="left:50%; animation-duration:10s;"></span>
+  <span style="left:70%; animation-duration:14s;"></span>
+  <span style="left:90%; animation-duration:9s;"></span>
+</div>
+
+<div class="container">
+
+  <h2 class="title">Brute Force Attack Simulation</h2>
+  <p class="subtext">Simulating multiple login attempts...</p>
+
+  <br>
+<div class="card">
+
+  <div style="display:flex; gap:8px; margin-bottom:10px;">
+    <div style="width:10px; height:10px; background:#ff5f56; border-radius:50%;"></div>
+    <div style="width:10px; height:10px; background:#ffbd2e; border-radius:50%;"></div>
+    <div style="width:10px; height:10px; background:#27c93f; border-radius:50%;"></div>
+  </div>
+
+  <div class="terminal" id="terminal"></div>
+
+</div>
+  
+
+  <br>
+
+  <button class="btn btn-primary" onclick="startAttack()">
+    Start Attack
+  </button>
+
+</div>
+
+<script>
+function startAttack() {
+  const terminal = document.getElementById("terminal");
+  terminal.innerHTML = "Initializing system...\n";
+  setTimeout(() => {
+  terminal.innerHTML += "Bypassing security...\n";
+}, 500);
+
+setTimeout(() => {
+  terminal.innerHTML += "Starting brute force attack...\n\n";
+}, 1000);
+
+  let attempts = 0;
+
+  const interval = setInterval(() => {
+    attempts++;
+
+    const line = document.createElement("div");
+    line.textContent = "[ACCESS TRY] user: admin | pass: password_" + attempts + " → DENIED";
+
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+
+    if (attempts >= 10) {
+      clearInterval(interval);
+
+      const alert = document.createElement("div");
+      alert.style.color = "#ff3b3b";
+      alert.textContent = "⚠️ ALERT: Brute force attack detected!";
+      terminal.appendChild(alert);
+    }
+
+  }, 300);
+}
+</script>
+
+</body>
+</html>

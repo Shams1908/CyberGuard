@@ -1,0 +1,386 @@
+/* ===== ROOT COLORS ===== */
+:root {
+  --bg-main: #020617;
+  --bg-card: rgba(15, 23, 42, 0.7);
+
+  --primary: #00f5ff;
+  --primary-glow: rgba(0, 245, 255, 0.6);
+
+  --accent: #8b5cf6;
+  --danger: #ff3b3b;
+
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+}
+/* ===== BODY ===== */
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #020617, #000000);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ===== CYBER GRID BACKGROUND ===== */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+      rgba(0, 245, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 245, 255, 0.05) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+  z-index: -1;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  padding: 30px;
+}
+
+/* ===== CARD ===== */
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 20px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  animation: fadeIn 0.6s ease;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.08);
+}
+
+/* ===== HOVER SCALE ===== */
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.card:hover::before {
+  background: linear-gradient(120deg, #00f5ff, #8b5cf6, #00f5ff);
+  filter: blur(3px);
+}
+
+/* ===== BUTTON CLICK FEEL ===== */
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== INPUT FOCUS GLOW ===== */
+.input:focus {
+  transform: scale(1.02);
+}
+/* glowing border */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(120deg, #00f5ff, #8b5cf6, #00f5ff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* hover shine effect */
+.btn::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(255,255,255,0.2);
+  transition: 0.3s;
+}
+
+.btn:hover::after {
+  width: 100%;
+}
+
+/* PRIMARY */
+.btn-primary {
+  background: var(--primary);
+  color: black;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.08);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* DANGER */
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  box-shadow: 0 0 15px rgba(255, 59, 59, 0.6);
+}
+
+/* ===== INPUT ===== */
+.input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #0f172a;
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input:focus {
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* ===== TITLE ===== */
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px rgba(0,245,255,0.6);
+}
+
+/* ===== SUBTEXT ===== */
+.subtext {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* ===== FLEX CENTER ===== */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== TERMINAL ===== */
+.terminal {
+  background: #000;
+  color: #00ff9f;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: monospace;
+  height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0,255,159,0.3);
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-low {
+  background: rgba(0,255,150,0.2);
+  color: #00ff9f;
+}
+
+.badge-medium {
+  background: rgba(250,204,21,0.2);
+  color: #facc15;
+}
+
+.badge-high {
+  background: rgba(255,59,59,0.2);
+  color: #ff3b3b;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== ALERT BOX ===== */
+.alert {
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.alert-danger {
+  background: rgba(255, 59, 59, 0.15);
+  color: #ff3b3b;
+  border: 1px solid rgba(255, 59, 59, 0.4);
+}
+
+/* ===== SCORE CARD ===== */
+.score {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+/* ===== SECTION SPACING ===== */
+.section {
+  margin-top: 20px;
+}
+
+/* ===== LINK STYLE ===== */
+.link {
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ===== EMAIL LIST ===== */
+.email-item {
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 10px;
+}
+
+.email-item:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateX(5px);
+}
+
+/* subtle divider */
+hr {
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin: 10px 0;
+}
+
+.terminal div {
+  margin-bottom: 5px;
+  animation: typing 0.2s ease;
+}
+
+@keyframes typing {
+  from {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== EMAIL UI ===== */
+.email-item {
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.email-item:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateX(5px);
+}
+
+.email-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.email-time {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.email-subject {
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: #00ff9f;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ===== PARTICLES BACKGROUND ===== */
+.particles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.particles span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #00f5ff;
+  opacity: 0.6;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+
