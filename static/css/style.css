@@ -1,0 +1,118 @@
+/* ... KEEP YOUR EXISTING CSS ... */
+
+/* --- PROFILE & BADGES (NEW) --- */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.brutal-input {
+    background: var(--black);
+    color: var(--green);
+    border: 2px solid var(--green);
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    flex: 1;
+    text-transform: uppercase;
+}
+
+.brutal-input:focus {
+    box-shadow: 0 0 10px var(--green);
+}
+
+.badge-locker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.badge-card {
+    border: 2px dashed #444;
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+.badge-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    filter: grayscale(100%);
+    opacity: 0.3;
+}
+
+.badge-name {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #666;
+}
+
+.badge-desc {
+    font-size: 0.6rem;
+    color: #444;
+    margin-top: 5px;
+}
+
+/* Unlocked State */
+.badge-card.unlocked {
+    border: 2px solid var(--green);
+    background: rgba(0, 255, 0, 0.05);
+}
+
+.badge-card.unlocked .badge-icon {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.badge-card.unlocked .badge-name {
+    color: var(--green);
+}
+
+.badge-card.unlocked .badge-desc {
+    color: #aaa;
+}
+
+.badge-card.unlocked:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Equipped State */
+.badge-card.equipped {
+    border: 2px solid #ff00ff;
+    box-shadow: 4px 4px 0 #ff00ff;
+}
+
+.badge-card.equipped .badge-name {
+    color: #ff00ff;
+}
+
+.equipped-zone {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    min-height: 80px;
+    border: 1px dashed #ff00ff;
+    padding: 10px;
+}
+
+.equipped-mini {
+    font-size: 2.5rem;
+    animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
